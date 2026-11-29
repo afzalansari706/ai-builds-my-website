@@ -1,0 +1,46 @@
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+.env.backup
+.env.production
+/auth.json
+
+# PHP and Composer
+/vendor
+.phpactor.json
+.phpunit.result.cache
+.phpunit.cache/
+_ide_helper.php
+
+# Node and frontend build files
+/node_modules
+/public/build
+/public/hot
+/public/fonts-manifest.dev.json
+
+# Laravel generated files
+/public/storage
+/storage/*.key
+/storage/pail
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+
+# Local development tools
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+
+# Other local development files
+Homestead.json
+Homestead.yaml
