@@ -72,7 +72,7 @@ Before installing the project, ensure you have:
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/afzalansari706/ai-builds-my-website
 ```
 
 Navigate into the project directory:
