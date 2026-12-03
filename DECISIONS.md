@@ -147,7 +147,39 @@ The actual `.env` file is not intended to be committed to the public repository.
 - Reduces unnecessary coupling between components.
 - Provides a foundation for future improvements.
 
-## 15. Scope Decisions — What We Cut
+## 15. Edge Case Handling and Failure Recovery
+
+The application considers several edge cases that can occur when collecting business information and generating websites.
+
+### Duplicate Business Information
+
+The application checks business names and city information to identify potential duplicate business entries. This helps reduce accidental duplicate registrations.
+
+### Conflicting Information from Sources
+
+Information collected from different sources may contain conflicting details, such as different phone numbers or business descriptions.
+
+The fact-review process allows business owners to review and confirm information before it is used for website generation. This helps reduce the risk of publishing unverified or conflicting details.
+
+### Unavailable Social Media Sources
+
+Social media platforms may restrict automated access or prevent content extraction.
+
+Unavailable source content should not be treated as verified business information. Other available sources and owner-confirmed information can be used instead.
+
+### Untrusted Instructions in Uploaded Documents
+
+Uploaded documents are intended to provide business information for website generation. Content extracted from these documents should be treated as source material rather than trusted application instructions.
+
+The application also validates and sanitizes generated website content before rendering it.
+
+### AI Service Failure and Fallback
+
+The application provides an alternative Laravel-based website generation mechanism when AI-powered generation is unavailable.
+
+This allows owners to continue generating websites using structured business information without depending entirely on the external AI service.
+
+## 16. Scope Decisions — What We Cut
 
 To keep the project focused on its primary objective and complete the core website-generation workflow, the following capabilities were kept outside the current implementation:
 
@@ -158,7 +190,7 @@ To keep the project focused on its primary objective and complete the core websi
 
 These decisions helped prioritize business information processing, AI website generation, editing, publishing, and business management.
 
-## 16. Future Improvements — What's Next
+## 17. Future Improvements — What's Next
 
 Potential improvements for future versions include:
 
@@ -169,6 +201,8 @@ Potential improvements for future versions include:
 - Expanded integrations with social media and business listing platforms using their official APIs where available.
 - More comprehensive automated testing and monitoring.
 - Improved AI failure recovery and processing reliability.
+- Stronger automated protection against malicious instructions embedded in uploaded documents.
+- Improved monitoring and recovery for unavailable external sources.
 
 These improvements can extend the platform while preserving its existing architecture and core functionality.
 
